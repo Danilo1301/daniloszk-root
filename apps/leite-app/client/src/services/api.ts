@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:3011/api";
+const isLocalhost = location.href.includes("localhost");
+const API_URL = (isLocalhost ? "http://localhost:3011" : location.origin) + "/api";
 
 export async function apiFetch(
     endpoint: string,
