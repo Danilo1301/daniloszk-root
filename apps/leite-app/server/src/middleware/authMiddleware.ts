@@ -1,6 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-
-const VALID_AUTH_KEY = "123";
+import { getAuthKey } from "..";
 
 export function authMiddleware(
     req: Request,
@@ -19,7 +18,7 @@ export function authMiddleware(
         });
     }
 
-    if (authKey !== VALID_AUTH_KEY)
+    if (authKey !== getAuthKey())
     {
         return res.status(403).json(
         {

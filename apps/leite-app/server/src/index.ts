@@ -4,6 +4,18 @@ import path from "path";
 import ordersRoutes from "./routes/orders";
 import cookieParser from "cookie-parser";
 import { loadOrders, saveOrders } from "./data/orders";
+import dotenv from "dotenv";
+
+dotenv.config({path: "../../../.env"});
+
+export const getAuthKey = () => {
+    if(typeof process.env.AUTH_KEY != "string")
+    {
+        throw ".env was possibly not loaded correctly";
+    }
+
+    return process.env.AUTH_KEY;
+}
 
 const app = express();
 

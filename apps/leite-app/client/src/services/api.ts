@@ -21,11 +21,7 @@ export async function apiFetch(
             }
         );
 
-    console.log("1");
-
     const data = await response.json();
-
-    console.log("2");
 
     if (!response.ok)
     {
