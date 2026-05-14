@@ -1,35 +1,41 @@
 import path from "path";
-import { IOrder } from "../types/IOrder";
+import { IOrder, OrderSchedule } from "../types/IOrder";
 import { ptbrDateToTime } from "../utils/utils";
 import { ORDERS_FILE_PATH } from "../utils/paths";
 import fs from "fs";
 
 export const orders: IOrder[] =
 [
-    {
-        id: 1,
-        contentData: "Pediu 2 garrafas\nPagou as duas garrafas",
-        isClosed: true,
-        createdAt: ptbrDateToTime("13/05/2026"),
-        dueTo: ptbrDateToTime("14/05/2026")
-    }
+    // {
+    //     id: 1,
+    //     contentData: "Pediu 2 garrafas\nPagou as duas garrafas",
+    //     isClosed: true,
+    //     createdAt: ptbrDateToTime("13/05/2026"),
+    //     dueTo: ptbrDateToTime("14/05/2026")
+    // }
 ];
 
-export function createOrder(content: string, dueTo: number)
+export function createOrder(content: string, schedule: OrderSchedule)
 {
-    const id = orders.length > 0 ? orders[orders.length - 1].id + 1 : 1;
+    const id =
+        orders.length > 0
+            ? orders[orders.length - 1].id + 1
+            : 1;
 
-    const order: IOrder = {
+    const order: IOrder =
+    {
         id: id,
         contentData: content,
         isClosed: false,
-        createdAt: new Date().getTime(),
-        dueTo: dueTo
-    }
+        createdAt: Date.now(),
+        schedule: schedule
+    };
 
     orders.push(order);
 
     saveOrders();
+
+    return order;
 }
 
 export function saveOrders()

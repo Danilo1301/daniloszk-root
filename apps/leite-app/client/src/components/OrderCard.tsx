@@ -3,7 +3,7 @@ import Badge from "react-bootstrap/Badge";
 
 import type { IOrder } from "../types/IOrder";
 import { useNavigate } from "react-router-dom";
-import { formatDate } from "../services/utils";
+import { formatOrderSchedule } from "../services/utils";
 
 interface Props
 {
@@ -65,7 +65,7 @@ export default function OrderCard(
                 </Card.Text>
 
                 <small className="">
-                    Para {formatDate(order.dueTo)}
+                    Para {formatOrderSchedule(order)}
                 </small>
 
             </Card.Body>

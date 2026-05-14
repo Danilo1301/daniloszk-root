@@ -11,6 +11,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import ConfirmModal from "../components/ConfirmModal";
 import { deleteOrder, loadOrder, updateOrder } from "../services/ordersService";
 import type { IOrder } from "../types/IOrder";
+import { formatOrderSchedule } from "../services/utils";
 
 export default function OrderPage()
 {
@@ -114,7 +115,7 @@ export default function OrderPage()
                                 </h1>
 
                                 <p className="text-secondary mb-0">
-                                    Prazo: {order.dueTo}
+                                    Prazo: {formatOrderSchedule(order)}
                                 </p>
 
                             </div>

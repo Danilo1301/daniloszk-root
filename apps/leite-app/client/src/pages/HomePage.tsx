@@ -4,7 +4,7 @@ import OrderCard from "../components/OrderCard";
 import Cookies from "js-cookie";
 import { COOKIE_NAME, openCookieAuthPromp } from "../services/authService";
 import { useNavigate } from "react-router-dom";
-import { compareIsToday, getToday } from "../services/utils";
+import { isOrderForToday } from "../services/utils";
 import { useEffect, useState } from "react";
 import { getOrders } from "../services/ordersService";
 
@@ -42,8 +42,6 @@ export default function HomePage()
 
     //
 
-    const today = getToday();
-
     const authKey = Cookies.get(COOKIE_NAME);
 
     const todayOrders: IOrder[] = [];
@@ -54,9 +52,8 @@ export default function HomePage()
 
     for (const order of orders)
     {
-        const isToday = compareIsToday(order.dueTo);
-
-        console.log(order.dueTo, today);
+        const isToday =
+            isOrderForToday(order);
 
         if (isToday)
         {

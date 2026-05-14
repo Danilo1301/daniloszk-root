@@ -1,3 +1,5 @@
+import type { IOrder } from "../types/IOrder";
+
 export function formatDate(
     value: number
 )
@@ -35,6 +37,36 @@ export function ptbrDateToTime(
         Number(month) - 1,
         Number(day)
     ).getTime();
+}
+
+export function isOrderForToday(
+    order: IOrder
+)
+{
+    const today = new Date();
+
+    console.log(order);
+
+    const schedule = order.schedule;
+
+    // Data específica
+    if (schedule.type === "date")
+    {
+        return compareIsToday(
+            schedule.dueTo
+        );
+    }
+
+    // Semanal
+    if (schedule.type === "weekly")
+    {
+        return (
+            today.getDay()
+            === schedule.weekday
+        );
+    }
+
+    return false;
 }
 
 export function compareIsToday(
@@ -76,4 +108,31 @@ export function inputDateToTime(value: string)
         Number(month) - 1,
         Number(day)
     ).getTime();
+}
+
+export function formatOrderSchedule(
+    order: IOrder
+)
+{
+    const schedule = order.schedule;
+
+    if (schedule.type === "date")
+    {
+        return new Date(
+            schedule.dueTo
+        ).toLocaleDateString("pt-BR");
+    }
+
+    const weekdays =
+    [
+        "Domingo",
+        "Segunda",
+        "Terça",
+        "Quarta",
+        "Quinta",
+        "Sexta",
+        "Sábado"
+    ];
+
+    return `Toda ${weekdays[schedule.weekday]}`;
 }

@@ -71,7 +71,7 @@ router.post("/", authMiddleware, (req, res) =>
     {
         const body = req.body as ICreateOrderBody;
 
-        const order = createOrder(body.contentData!, body.dueTo!);
+        const order = createOrder(body.contentData!, body.schedule!);
 
         return res.json(
         {

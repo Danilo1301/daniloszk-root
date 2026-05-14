@@ -26,14 +26,31 @@ export default function NewOrderPage()
     const [showSaveModal, setShowSaveModal] =
         useState(false);
 
+    const [scheduleType, setScheduleType] =
+        useState<"date" | "weekly">("date");
+
+    const [weekday, setWeekday] =
+        useState(3);
+
     async function handleSave()
     {
         try {
+            const schedule =
+                scheduleType === "date"
+                    ? {
+                        type: "date" as const,
+                        dueTo: inputDateToTime(dueTo)
+                    }
+                    : {
+                        type: "weekly" as const,
+                        weekday: weekday
+                    };
+
             const order = await createOrder({
                 contentData: content,
-                dueTo: inputDateToTime(dueTo)
+                schedule: schedule
             });
-            
+
             dummyOrders.push(order);
 
             navigate("/");
@@ -90,16 +107,78 @@ export default function NewOrderPage()
                                     Prazo
                                 </h5>
 
-                                <Form.Control
-                                    type="date"
-                                    value={dueTo}
+                                {
+                                    scheduleType === "date"
+                                    ? (
+                                        <Form.Control
+                                            type="date"
+                                            value={dueTo}
+                                            onChange={event =>
+                                            {
+                                                setDueTo(
+                                                    event.target.value
+                                                );
+                                            }}
+                                        />
+                                    )
+                                    : (
+                                        <Form.Select
+                                            value={weekday}
+                                            onChange={event =>
+                                            {
+                                                setWeekday(
+                                                    Number(event.target.value)
+                                                );
+                                            }}
+                                        >
+                                            <option value={0}>
+                                                Domingo
+                                            </option>
+
+                                            <option value={1}>
+                                                Segunda
+                                            </option>
+
+                                            <option value={2}>
+                                                Terça
+                                            </option>
+
+                                            <option value={3}>
+                                                Quarta
+                                            </option>
+
+                                            <option value={4}>
+                                                Quinta
+                                            </option>
+
+                                            <option value={5}>
+                                                Sexta
+                                            </option>
+
+                                            <option value={6}>
+                                                Sábado
+                                            </option>
+                                        </Form.Select>
+                                    )
+                                }
+                                
+                                <Form.Select
+                                    value={scheduleType}
                                     onChange={event =>
                                     {
-                                        setDueTo(
-                                            event.target.value
+                                        setScheduleType(
+                                            event.target.value as any
                                         );
                                     }}
-                                />
+                                >
+                                    <option value="date">
+                                        Data específica
+                                    </option>
+
+                                    <option value="weekly">
+                                        Toda semana
+                                    </option>
+                                </Form.Select>
 
                             </div>
 
@@ -118,7 +197,10 @@ export default function NewOrderPage()
 
                                     disabled={
                                         !content
-                                        || !dueTo
+                                        || (
+                                            scheduleType === "date"
+                                            && !dueTo
+                                        )
                                     }
                                 >
                                     Criar Pedido

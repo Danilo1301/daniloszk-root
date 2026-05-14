@@ -1,5 +1,7 @@
+import type { OrderSchedule } from "./IOrder";
+
 export interface ICreateOrderBody
 {
-    contentData: string;
-    dueTo: number;
+    contentData?: string;
+    schedule?: OrderSchedule;
 }
